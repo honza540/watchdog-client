@@ -5,7 +5,7 @@ Python HTTP client for watchdog server endpoints.
 ## Install
 
 ```text
-watchdog-client @ git+https://github.com/honza540/watchdog-client.git@v0.2.0#subdirectory=python
+watchdog-client @ git+https://github.com/honza540/watchdog-client.git@v0.2.1#subdirectory=python
 ```
 
 ## CLI

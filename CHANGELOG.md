@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+Documentation cleanup.
+
+- Removed the remaining `JSa watchdog` wording from current README documentation.
+- Updated current install examples and shared artifact versions to `0.2.1`.
+
 ## 0.2.0
 
 Breaking Arduino API rename.

@@ -1,6 +1,6 @@
 # watchdog-client
 
-Shared client library repository for JSa watchdog clients.
+Shared client library repository for watchdog clients.
 
 This repository contains two installable client artifacts that target the same watchdog server API and release version:
 
@@ -28,7 +28,7 @@ Pin the dependency to a release tag:
 
 ```ini
 lib_deps =
-  WatchdogClient_ESP32=https://github.com/honza540/watchdog-client.git#v0.2.0
+  WatchdogClient_ESP32=https://github.com/honza540/watchdog-client.git#v0.2.1
 ```
 
 Minimal setup:
@@ -50,14 +50,14 @@ void sendHeartbeat() {
 }
 ```
 
-The ESP32 runtime source files in `arduino/src` provide the PlatformIO artifact for the shared release version `0.2.0`.
+The ESP32 runtime source files in `arduino/src` provide the PlatformIO artifact for the shared release version `0.2.1`.
 
 ## Python Usage
 
 Install from the Python package subdirectory:
 
 ```text
-watchdog-client @ git+https://github.com/honza540/watchdog-client.git@v0.2.0#subdirectory=python
+watchdog-client @ git+https://github.com/honza540/watchdog-client.git@v0.2.1#subdirectory=python
 ```
 
 Minimal usage:
@@ -84,7 +84,7 @@ This repository uses one shared semantic version for both artifacts:
 - `VERSION`
 - `library.json`
 - `python/pyproject.toml`
-- Git tag, for example `v0.2.0`
+- Git tag, for example `v0.2.1`
 
 Run this before tagging:
 
@@ -98,4 +98,4 @@ See `protocol/protocol.md` for the watchdog HTTP API contract used by both clien
 
 ## Release Notes
 
-See `docs/releases/0.2.0.md` for the latest release notes.
+See `docs/releases/0.2.1.md` for the latest release notes.
