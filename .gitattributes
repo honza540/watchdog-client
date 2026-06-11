@@ -1,0 +1,6 @@
+* text=auto
+
+# Keep copied ESP32 runtime sources byte-for-byte identical to the currently used PlatformIO library.
+arduino/src/WatchdogJSaClient.h -text
+arduino/src/WatchdogJSaClient.cpp -text
+arduino/README.md -text

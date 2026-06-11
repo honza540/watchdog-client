@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "watchdog-client"
+version = "0.1.1"
+description = "HTTP client for JSa watchdog heartbeat, event, and message endpoints."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Honza"}]
+dependencies = []
+
+[project.scripts]
+watchdog-client = "watchdog_client.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,23 @@
+{
+  "heartbeat": {
+    "id": "device-1",
+    "state": "ok",
+    "status": "alive"
+  },
+  "event": {
+    "id": "device-1",
+    "severity": "warning",
+    "title": "Sensor warning",
+    "text": "Temperature is above threshold",
+    "data": {
+      "temp_c": 31.2
+    }
+  },
+  "message": {
+    "type": "alert",
+    "source": "timelapse",
+    "title": "Downloader stalled",
+    "text": "No new frames for 15 minutes",
+    "severity": "warning"
+  }
+}
