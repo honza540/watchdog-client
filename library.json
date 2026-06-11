@@ -1,7 +1,7 @@
 {
-  "name": "Watchdog_JSaClient_ESP32",
-  "version": "0.1.1",
-  "description": "ESP32 Arduino HTTP client for JSa watchdog heartbeat and message endpoints.",
+  "name": "WatchdogClient_ESP32",
+  "version": "0.2.0",
+  "description": "ESP32 Arduino HTTP client for watchdog heartbeat and message endpoints.",
   "keywords": [
     "esp32",
     "arduino",

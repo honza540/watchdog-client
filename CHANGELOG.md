@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0
+
+Breaking Arduino API rename.
+
+- Renamed the ESP32 Arduino public API from `WatchdogJSaClient*` to `WatchdogClient*`.
+- Renamed the Arduino header/source files to `WatchdogClient.h` and `WatchdogClient.cpp`.
+- Renamed the PlatformIO library artifact from `Watchdog_JSaClient_ESP32` to `WatchdogClient_ESP32`.
+- Updated documentation, examples, and shared artifact versions to `0.2.0`.
+- Removed the old Arduino API names instead of keeping compatibility aliases.
+
 ## 0.1.1
 
 Initial monorepo release for the shared watchdog clients.

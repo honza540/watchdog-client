@@ -120,5 +120,5 @@ Payload:
 
 ## Compatibility
 
-- Watchdog client release: `0.1.1`.
+- Watchdog client release: `0.2.0`.
 - Compatible server family: `watchdog_jsa` with server version `>=1.0.0`.

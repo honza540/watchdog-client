@@ -1,11 +1,11 @@
 # watchdog-client Python Package
 
-Python HTTP client for JSa watchdog server endpoints.
+Python HTTP client for watchdog server endpoints.
 
 ## Install
 
 ```text
-watchdog-client @ git+https://github.com/honza540/watchdog-client.git@v0.1.1#subdirectory=python
+watchdog-client @ git+https://github.com/honza540/watchdog-client.git@v0.2.0#subdirectory=python
 ```
 
 ## CLI

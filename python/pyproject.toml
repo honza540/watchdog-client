@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "watchdog-client"
-version = "0.1.1"
+version = "0.2.0"
 description = "HTTP client for JSa watchdog heartbeat, event, and message endpoints."
 readme = "README.md"
 requires-python = ">=3.11"

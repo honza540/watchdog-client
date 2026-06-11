@@ -7,7 +7,7 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Any
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 MIN_SERVER_VERSION = "1.0.0"
 DEFAULT_DEVICE_ID_HEADER = "X-Watchdog-Device-Id"
 DEFAULT_DEVICE_TOKEN_HEADER = "X-Watchdog-Device-Token"

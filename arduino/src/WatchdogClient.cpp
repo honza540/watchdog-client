@@ -1,4 +1,4 @@
-#include "WatchdogJSaClient.h"
+#include "WatchdogClient.h"
 
 #include <HTTPClient.h>
 #include <WiFi.h>
@@ -149,7 +149,7 @@ HttpTargetInfo parseHttpTarget(const String &url) {
 
 }  // namespace
 
-void WatchdogJSaClient::configure(const WatchdogJSaClientSettings &settings) {
+void WatchdogClient::configure(const WatchdogClientSettings &settings) {
   settings_ = settings;
   settings_.deviceId.trim();
   settings_.deviceToken.trim();
@@ -164,13 +164,13 @@ void WatchdogJSaClient::configure(const WatchdogJSaClientSettings &settings) {
   }
 }
 
-WatchdogJSaClientResult WatchdogJSaClient::request(const char *label,
+WatchdogClientResult WatchdogClient::request(const char *label,
                                                    const String &url,
                                                    const String &method,
                                                    const String &payload,
                                                    uint8_t attempt,
                                                    uint8_t maxAttempts) {
-  WatchdogJSaClientResult result;
+  WatchdogClientResult result;
   const char *requestLabel = label != nullptr ? label : "Watchdog";
 
   if (WiFi.status() != WL_CONNECTED) {
@@ -286,20 +286,20 @@ WatchdogJSaClientResult WatchdogJSaClient::request(const char *label,
   return result;
 }
 
-WatchdogJSaClientResult WatchdogJSaClient::heartbeat(const String &url,
+WatchdogClientResult WatchdogClient::heartbeat(const String &url,
                                                      uint8_t attempt,
                                                      uint8_t maxAttempts) {
   return request("Heartbeat", url, "GET", "", attempt, maxAttempts);
 }
 
-WatchdogJSaClientResult WatchdogJSaClient::message(const char *label,
+WatchdogClientResult WatchdogClient::message(const char *label,
                                                    const String &url,
                                                    const String &method,
                                                    const String &payload) {
   return request(label, url, method, payload);
 }
 
-String WatchdogJSaClient::endpointUrl(const String &baseUrl, const String &apiPath) {
+String WatchdogClient::endpointUrl(const String &baseUrl, const String &apiPath) {
   if (baseUrl.length() == 0) {
     return "";
   }
@@ -319,7 +319,7 @@ String WatchdogJSaClient::endpointUrl(const String &baseUrl, const String &apiPa
   return url;
 }
 
-String WatchdogJSaClient::urlEncode(const String &value) {
+String WatchdogClient::urlEncode(const String &value) {
   String encoded;
   encoded.reserve(value.length() + 8);
   const char hex[] = "0123456789ABCDEF";
@@ -339,7 +339,7 @@ String WatchdogJSaClient::urlEncode(const String &value) {
   return encoded;
 }
 
-String WatchdogJSaClient::jsonEscape(const String &value) {
+String WatchdogClient::jsonEscape(const String &value) {
   String escaped;
   escaped.reserve(value.length() + 8);
   const char hex[] = "0123456789abcdef";
@@ -382,7 +382,7 @@ String WatchdogJSaClient::jsonEscape(const String &value) {
   return escaped;
 }
 
-const char *WatchdogJSaClient::httpClientFailureHint(int httpCode) {
+const char *WatchdogClient::httpClientFailureHint(int httpCode) {
   switch (httpCode) {
     case 0:
       return "request was not sent; check earlier setup error";
@@ -413,7 +413,7 @@ const char *WatchdogJSaClient::httpClientFailureHint(int httpCode) {
   }
 }
 
-const char *WatchdogJSaClient::failureHint(int httpCode) {
+const char *WatchdogClient::failureHint(int httpCode) {
   if (httpCode <= 0) {
     return httpClientFailureHint(httpCode);
   }
@@ -438,14 +438,14 @@ const char *WatchdogJSaClient::failureHint(int httpCode) {
   return "server returned a non-2xx HTTP status";
 }
 
-String WatchdogJSaClient::timeoutText() const {
+String WatchdogClient::timeoutText() const {
   if (settings_.timeoutMs % 1000UL == 0) {
     return String(settings_.timeoutMs / 1000UL) + "s";
   }
   return String(settings_.timeoutMs) + "ms";
 }
 
-String WatchdogJSaClient::httpTargetLogText(const String &url) const {
+String WatchdogClient::httpTargetLogText(const String &url) const {
   HttpTargetInfo target = parseHttpTarget(url);
   if (!target.valid) {
     return "invalid_url";

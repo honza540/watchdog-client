@@ -1,11 +1,11 @@
 #include <Arduino.h>
 #include <WiFi.h>
-#include <WatchdogJSaClient.h>
+#include <WatchdogClient.h>
 
 const char *WIFI_SSID = "your-wifi";
 const char *WIFI_PASSWORD = "your-password";
 
-WatchdogJSaClient watchdog;
+WatchdogClient watchdog;
 
 void setup() {
   Serial.begin(115200);
@@ -17,13 +17,13 @@ void setup() {
   Serial.println();
   Serial.println(WiFi.localIP());
 
-  WatchdogJSaClientSettings settings;
+  WatchdogClientSettings settings;
   settings.deviceId = "device-1";
   settings.deviceToken = "secret";
   settings.timeoutMs = 8000;
   watchdog.configure(settings);
 
-  String url = WatchdogJSaClient::endpointUrl("http://127.0.0.1:8787", "/api/v1/heartbeat");
+  String url = WatchdogClient::endpointUrl("http://127.0.0.1:8787", "/api/v1/heartbeat");
   watchdog.heartbeat(url, 1, 1);
 }
 

@@ -1,9 +1,9 @@
-#ifndef WATCHDOG_JSA_CLIENT_H
-#define WATCHDOG_JSA_CLIENT_H
+#ifndef WATCHDOG_CLIENT_H
+#define WATCHDOG_CLIENT_H
 
 #include <Arduino.h>
 
-struct WatchdogJSaClientSettings {
+struct WatchdogClientSettings {
   String deviceId;
   String deviceToken;
   uint32_t timeoutMs = 8000UL;
@@ -11,29 +11,29 @@ struct WatchdogJSaClientSettings {
   const char *deviceTokenHeader = "X-Watchdog-Device-Token";
 };
 
-struct WatchdogJSaClientResult {
+struct WatchdogClientResult {
   bool ok = false;
   int httpCode = 0;
   String error;
 };
 
-class WatchdogJSaClient {
+class WatchdogClient {
  public:
-  void configure(const WatchdogJSaClientSettings &settings);
-  const WatchdogJSaClientSettings &settings() const { return settings_; }
+  void configure(const WatchdogClientSettings &settings);
+  const WatchdogClientSettings &settings() const { return settings_; }
 
-  WatchdogJSaClientResult request(const char *label,
+  WatchdogClientResult request(const char *label,
                                   const String &url,
                                   const String &method,
                                   const String &payload,
                                   uint8_t attempt = 0,
                                   uint8_t maxAttempts = 0);
 
-  WatchdogJSaClientResult heartbeat(const String &url,
+  WatchdogClientResult heartbeat(const String &url,
                                     uint8_t attempt = 0,
                                     uint8_t maxAttempts = 0);
 
-  WatchdogJSaClientResult message(const char *label,
+  WatchdogClientResult message(const char *label,
                                   const String &url,
                                   const String &method,
                                   const String &payload);
@@ -48,7 +48,7 @@ class WatchdogJSaClient {
   String timeoutText() const;
   String httpTargetLogText(const String &url) const;
 
-  WatchdogJSaClientSettings settings_;
+  WatchdogClientSettings settings_;
 };
 
 #endif

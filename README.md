@@ -4,7 +4,7 @@ Shared client library repository for JSa watchdog clients.
 
 This repository contains two installable client artifacts that target the same watchdog server API and release version:
 
-- `Watchdog_JSaClient_ESP32` for ESP32 Arduino / PlatformIO.
+- `WatchdogClient_ESP32` for ESP32 Arduino / PlatformIO.
 - `watchdog-client` for Python applications on Windows and Linux.
 
 The watchdog server currently lives in a separate repository: `watchdog_jsa`.
@@ -28,36 +28,36 @@ Pin the dependency to a release tag:
 
 ```ini
 lib_deps =
-  Watchdog_JSaClient_ESP32=https://github.com/honza540/watchdog-client.git#v0.1.1
+  WatchdogClient_ESP32=https://github.com/honza540/watchdog-client.git#v0.2.0
 ```
 
 Minimal setup:
 
 ```cpp
-#include <WatchdogJSaClient.h>
+#include <WatchdogClient.h>
 
-WatchdogJSaClient client;
+WatchdogClient client;
 
 void sendHeartbeat() {
-  WatchdogJSaClientSettings settings;
+  WatchdogClientSettings settings;
   settings.deviceId = "device-1";
   settings.deviceToken = "secret";
   settings.timeoutMs = 8000;
   client.configure(settings);
 
-  String url = WatchdogJSaClient::endpointUrl("https://example.com", "/api/v1/heartbeat");
-  WatchdogJSaClientResult result = client.heartbeat(url, 1, 3);
+  String url = WatchdogClient::endpointUrl("https://example.com", "/api/v1/heartbeat");
+  WatchdogClientResult result = client.heartbeat(url, 1, 3);
 }
 ```
 
-The ESP32 runtime source files in `arduino/src` are copied byte-for-byte from the currently used PlatformIO dependency version `0.1.1`.
+The ESP32 runtime source files in `arduino/src` provide the PlatformIO artifact for the shared release version `0.2.0`.
 
 ## Python Usage
 
 Install from the Python package subdirectory:
 
 ```text
-watchdog-client @ git+https://github.com/honza540/watchdog-client.git@v0.1.1#subdirectory=python
+watchdog-client @ git+https://github.com/honza540/watchdog-client.git@v0.2.0#subdirectory=python
 ```
 
 Minimal usage:
@@ -84,7 +84,7 @@ This repository uses one shared semantic version for both artifacts:
 - `VERSION`
 - `library.json`
 - `python/pyproject.toml`
-- Git tag, for example `v0.1.1`
+- Git tag, for example `v0.2.0`
 
 Run this before tagging:
 
@@ -98,4 +98,4 @@ See `protocol/protocol.md` for the watchdog HTTP API contract used by both clien
 
 ## Release Notes
 
-See `docs/releases/0.1.1.md` for the initial monorepo release notes.
+See `docs/releases/0.2.0.md` for the latest release notes.
