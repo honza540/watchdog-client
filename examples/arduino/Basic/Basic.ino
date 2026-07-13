@@ -23,7 +23,7 @@ void setup() {
   settings.timeoutMs = 8000;
   watchdog.configure(settings);
 
-  String url = WatchdogClient::endpointUrl("http://127.0.0.1:8787", "/api/v1/heartbeat");
+  String url = WatchdogClient::endpointUrl("http://127.0.0.1:2201/watchdog", "/api/v1/heartbeat");
   watchdog.heartbeat(url, 1, 1);
 }
 

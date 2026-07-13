@@ -1,6 +1,6 @@
 {
   "name": "WatchdogClient_ESP32",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "ESP32 Arduino HTTP client for watchdog heartbeat and message endpoints.",
   "keywords": [
     "esp32",

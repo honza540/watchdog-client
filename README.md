@@ -28,7 +28,7 @@ Pin the dependency to a release tag:
 
 ```ini
 lib_deps =
-  WatchdogClient_ESP32=https://github.com/honza540/watchdog-client.git#v0.2.1
+  WatchdogClient_ESP32=https://github.com/honza540/watchdog-client.git#v0.2.2
 ```
 
 Minimal setup:
@@ -45,19 +45,19 @@ void sendHeartbeat() {
   settings.timeoutMs = 8000;
   client.configure(settings);
 
-  String url = WatchdogClient::endpointUrl("https://example.com", "/api/v1/heartbeat");
+  String url = WatchdogClient::endpointUrl("https://example.com/watchdog", "/api/v1/heartbeat");
   WatchdogClientResult result = client.heartbeat(url, 1, 3);
 }
 ```
 
-The ESP32 runtime source files in `arduino/src` provide the PlatformIO artifact for the shared release version `0.2.1`.
+The ESP32 runtime source files in `arduino/src` provide the PlatformIO artifact for the shared release version `0.2.2`.
 
 ## Python Usage
 
 Install from the Python package subdirectory:
 
 ```text
-watchdog-client @ git+https://github.com/honza540/watchdog-client.git@v0.2.1#subdirectory=python
+watchdog-client @ git+https://github.com/honza540/watchdog-client.git@v0.2.2#subdirectory=python
 ```
 
 Minimal usage:
@@ -67,7 +67,8 @@ from watchdog_client import WatchdogClient, WatchdogClientSettings
 
 client = WatchdogClient(
     WatchdogClientSettings(
-        server_url="http://127.0.0.1:8787",
+        server_url="http://127.0.0.1:2201",
+        base_path="/watchdog",
         device_id="device-1",
         device_token="secret",
     )
@@ -84,7 +85,7 @@ This repository uses one shared semantic version for both artifacts:
 - `VERSION`
 - `library.json`
 - `python/pyproject.toml`
-- Git tag, for example `v0.2.1`
+- Git tag, for example `v0.2.2`
 
 Run this before tagging:
 
@@ -98,4 +99,4 @@ See `protocol/protocol.md` for the watchdog HTTP API contract used by both clien
 
 ## Release Notes
 
-See `docs/releases/0.2.1.md` for the latest release notes.
+See `docs/releases/0.2.2.md` for the latest release notes.

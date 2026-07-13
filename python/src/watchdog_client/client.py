@@ -7,7 +7,7 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Any
 
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 MIN_SERVER_VERSION = "1.0.0"
 DEFAULT_DEVICE_ID_HEADER = "X-Watchdog-Device-Id"
 DEFAULT_DEVICE_TOKEN_HEADER = "X-Watchdog-Device-Token"
@@ -17,6 +17,7 @@ DEFAULT_GLOBAL_TOKEN_HEADER = "X-Watchdog-Token"
 @dataclass(frozen=True)
 class WatchdogClientSettings:
     server_url: str
+    base_path: str = ""
     device_id: str = ""
     device_token: str = ""
     global_token: str = ""
@@ -45,6 +46,7 @@ class WatchdogClient:
     def __init__(self, settings: WatchdogClientSettings) -> None:
         self.settings = settings
         self._base_url = settings.server_url.rstrip("/")
+        self._base_path = _normalize_base_path(settings.base_path)
 
     def heartbeat(self, *, state: str = "ok", status: str = "", data: dict[str, Any] | None = None) -> WatchdogClientResult:
         payload: dict[str, Any] = {"state": state}
@@ -60,7 +62,7 @@ class WatchdogClient:
         if status:
             query["status"] = status
         path = "/api/v1/heartbeat?" + urllib.parse.urlencode(query)
-        return self.request("GET", self.endpoint_url(self._base_url, path), device_auth=True)
+        return self.request("GET", self._endpoint_url(path), device_auth=True)
 
     def event(
         self,
@@ -113,7 +115,7 @@ class WatchdogClient:
         headers = {"Content-Type": "application/json; charset=utf-8"}
         return self.request(
             "POST",
-            self.endpoint_url(self._base_url, path),
+            self._endpoint_url(path),
             data=data,
             headers=headers,
             device_auth=device_auth,
@@ -179,6 +181,18 @@ class WatchdogClient:
         token = urllib.parse.quote(self.settings.device_token, safe="")
         return f"/api/v1/devices/{device_id}/{token}/{suffix}"
 
+    def _endpoint_url(self, api_path: str) -> str:
+        return self.endpoint_url(self._base_url, self.api_path(self._base_path, api_path))
+
+    @staticmethod
+    def api_path(base_path: str, api_path: str) -> str:
+        normalized_base = _normalize_base_path(base_path)
+        if not normalized_base:
+            return api_path
+        if not api_path:
+            return normalized_base
+        return f"{normalized_base}/{api_path.lstrip('/')}"
+
     @staticmethod
     def endpoint_url(base_url: str, api_path: str) -> str:
         if not base_url:
@@ -198,3 +212,12 @@ def _decode_json_object(body: str) -> dict[str, Any] | None:
     except json.JSONDecodeError:
         return None
     return payload if isinstance(payload, dict) else None
+
+
+def _normalize_base_path(value: str) -> str:
+    path = str(value or "").strip()
+    if not path or path == "/":
+        return ""
+    if not path.startswith("/"):
+        path = "/" + path
+    return path.rstrip("/")

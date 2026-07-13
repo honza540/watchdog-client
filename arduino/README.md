@@ -20,7 +20,7 @@ void sendHeartbeat() {
   settings.timeoutMs = 8000;
   client.configure(settings);
 
-  String url = WatchdogClient::endpointUrl("https://example.com", "/api/v1/heartbeat");
+  String url = WatchdogClient::endpointUrl("https://example.com/watchdog", "/api/v1/heartbeat");
   WatchdogClientResult result = client.heartbeat(url, 1, 3);
 }
 ```

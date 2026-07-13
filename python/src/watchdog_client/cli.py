@@ -9,6 +9,7 @@ from .client import WatchdogClient, WatchdogClientSettings
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="JSa watchdog HTTP client")
     parser.add_argument("--server-url", required=True)
+    parser.add_argument("--base-path", default="", help="Optional server path prefix, for example /watchdog")
     parser.add_argument("--device-id", default="")
     parser.add_argument("--device-token", default="")
     parser.add_argument("--global-token", default="")
@@ -43,6 +44,7 @@ def main(argv: list[str] | None = None) -> int:
     client = WatchdogClient(
         WatchdogClientSettings(
             server_url=args.server_url,
+            base_path=args.base_path,
             device_id=args.device_id,
             device_token=args.device_token,
             global_token=args.global_token,

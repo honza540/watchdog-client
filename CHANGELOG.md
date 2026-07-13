@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2
+
+- Added Python `WatchdogClientSettings.base_path` for reverse-proxy deployments mounted below `/watchdog`.
+- Added CLI `--base-path` support.
+- Updated shared protocol docs, Python docs, and Arduino examples for `/watchdog` base-path deployments.
+- Documented that the protocol is not versioned separately from client releases and server compatibility notes.
+
 ## 0.2.1
 
 Documentation cleanup.

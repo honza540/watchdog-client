@@ -5,9 +5,21 @@ The watchdog client talks to the `watchdog_jsa` ingress API over HTTP or HTTPS.
 Default server URL examples:
 
 ```text
-http://127.0.0.1:8787
-https://watchdog.example.com
+http://127.0.0.1:2201/watchdog
+https://watchdog.example.com/watchdog
 ```
+
+The default reverse-proxy deployment mounts the ingress API below `/watchdog`.
+Python callers can either include that prefix in `server_url` or pass
+`base_path="/watchdog"` separately. Arduino callers should include the prefix
+in the base URL passed to `WatchdogClient::endpointUrl`.
+
+## Protocol Versioning
+
+There is no separate wire-protocol version field. Protocol documentation changes
+are tied to the watchdog-client release version and server compatibility notes.
+The `/watchdog` base path is a deployment URL prefix; request payloads, response
+payloads, and authentication headers are unchanged.
 
 ## Device Authentication
 
@@ -21,10 +33,10 @@ X-Watchdog-Device-Token: <device-secret>
 The server also supports secret-in-URL device paths:
 
 ```text
-/api/v1/devices/<device-id>/<device-secret>/heartbeat
-/api/v1/devices/<device-id>/<device-secret>/events
-/api/v1/devices/<device-id>/<device-secret>/commands/poll?wait=30
-/api/v1/devices/<device-id>/<device-secret>/commands/<command-id>/ack
+/watchdog/api/v1/devices/<device-id>/<device-secret>/heartbeat
+/watchdog/api/v1/devices/<device-id>/<device-secret>/events
+/watchdog/api/v1/devices/<device-id>/<device-secret>/commands/poll?wait=30
+/watchdog/api/v1/devices/<device-id>/<device-secret>/commands/<command-id>/ack
 ```
 
 Global message endpoints use the server token header:
@@ -38,7 +50,7 @@ X-Watchdog-Token: <server-token>
 Header-auth POST:
 
 ```text
-POST /api/v1/heartbeat
+POST /watchdog/api/v1/heartbeat
 ```
 
 Payload:
@@ -64,7 +76,7 @@ Accepted response:
 The server also accepts GET heartbeat calls:
 
 ```text
-GET /api/v1/heartbeat?id=device-1&state=ok&status=alive
+GET /watchdog/api/v1/heartbeat?id=device-1&state=ok&status=alive
 ```
 
 ## Device Event
@@ -72,7 +84,7 @@ GET /api/v1/heartbeat?id=device-1&state=ok&status=alive
 Header-auth POST:
 
 ```text
-POST /api/v1/events
+POST /watchdog/api/v1/events
 ```
 
 Payload:
@@ -102,7 +114,7 @@ Accepted response:
 ## Global Message
 
 ```text
-POST /api/v1/messages
+POST /watchdog/api/v1/messages
 X-Watchdog-Token: <server-token>
 ```
 
@@ -120,5 +132,7 @@ Payload:
 
 ## Compatibility
 
-- Watchdog client release: `0.2.1`.
+- Watchdog client release: `0.2.2`.
 - Compatible server family: `watchdog_jsa` with server version `>=1.0.0`.
+- Base-path deployments require `watchdog_jsa` server `>=1.0.4` configured with
+  `ingress_api.base_path`.
